@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>DevStudio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #555;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(90deg, #007bff, #00c6ff);
+      padding: 15px;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: #fff;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+
+    .container {
+      display: flex;
+      flex: 1;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    .editor, .preview {
+      flex: 1;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .editor textarea {
+      flex: 1;
+      background: #111;
+      color: #fff;
+      font-size: 16px;
+      font-family: monospace;
+      padding: 15px;
+      border: none;
+      resize: none;
+      outline: none;
+    }
+
+    .preview iframe {
+      flex: 1;
+      border: none;
+      background: #fff;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px;
+      background: #333;
+    }
+
+    .buttons button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .run-btn {
+      background: #007bff;
+      color: white;
+    }
+
+    .run-btn:hover {
+      background: #0056b3;
+    }
+
+    .fullscreen-btn {
+      background: #28a745;
+      color: white;
+    }
+
+    .fullscreen-btn:hover {
+      background: #1e7e34;
+    }
+
+    .fullscreen-mode .editor {
+      display: none;
+    }
+
+    .fullscreen-mode .preview {
+      flex: 1 1 100%;
+    }
+  </style>
+</head>
+<body>
+  <header>💻 DevStudio</header>
+
+  <div class="container" id="appContainer">
+    <!-- Code Editor -->
+    <div class="editor">
+      <div class="buttons">
+        <button class="run-btn" onclick="runCode()">▶ รันโค้ด</button>
+      </div>
+      <textarea id="codeEditor">
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 50px; }
+    h1 { color: blue; }
+  </style>
+</head>
+<body>
+  <h1>สวัสดีจาก DevStudio 🚀</h1>
+  <p>คุณสามารถเขียน HTML, CSS, และ JavaScript ได้ที่นี่</p>
+  <script>
+    console.log("Hello from DevStudio!");
+  </script>
+</body>
+</html>
+      </textarea>
+    </div>
+
+    <!-- Preview Panel -->
+    <div class="preview">
+      <div class="buttons">
+        <button class="fullscreen-btn" onclick="toggleFullscreen()">⛶ เต็มจอ</button>
+      </div>
+      <iframe id="previewFrame"></iframe>
+    </div>
+  </div>
+
+  <script>
+    function runCode() {
+      const code = document.getElementById("codeEditor").value;
+      const iframe = document.getElementById("previewFrame");
+      const doc = iframe.contentDocument || iframe.contentWindow.document;
+      doc.open();
+      doc.write(code);
+      doc.close();
+    }
+
+    function toggleFullscreen() {
+      const container = document.getElementById("appContainer");
+      container.classList.toggle("fullscreen-mode");
+    }
+  </script>
+</body>
+</html>
